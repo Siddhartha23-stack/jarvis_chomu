@@ -1,6 +1,8 @@
 # JARVIS System Architecture
 
-**Status:** Draft for review  
+**Status:** Approved baseline for initial implementation (17 December 2026)
+
+The user has approved proceeding with this architecture as the initial implementation baseline. The architecture may be revisited after the first working vertical slice; do not block implementation on the optional refinements identified during review.  
 **Architecture style:** Modular monolith with a separately running Windows agent.
 
 ## 1. System overview
