@@ -13,7 +13,7 @@ JARVIS is a cloud-powered, voice-first universal assistant for Windows. It combi
 
 ## Current status
 
-**Stage: Approved architecture baseline; implementation foundation pending.** The repository currently contains design documents and directory placeholders. No working application modules have been verified.
+**Stage: Development foundation.** A local desktop client, development API, cloud text and speech adapters, and read-only agent primitives are available. Production deployment and broad automation remain pending.
 
 ## Planned design documents
 
@@ -31,23 +31,48 @@ JARVIS cannot guarantee automation of every application or website. CAPTCHAs, MF
 
 The architecture baseline was approved on 17 December 2026. Remaining decisions are tracked in the specification and roadmap.
 
-## Development foundation
+## Development setup
 
-The initial implementation provides a loopback-only backend health endpoint,
-a desktop shell displaying the supplied SN monogram, and a versioned agent
-heartbeat contract. The shell uses standard-library Tkinter pending a later UI
-decision. Text requests, authenticated transport, device enrollment, and voice
-sessions are not connected yet. No provider credentials are required.
+Run from the repository root with Python 3.11 or newer on Windows.
+Tkinter and Windows PowerShell System.Speech are required for the desktop
+and optional local speech recognition. No third-party Python packages are required.
 
-From the repository root, with Python 3.11 or newer:
+Set these environment variables in the backend PowerShell session before starting:
+
+    $env:JARVIS_DEV_TOKEN = [guid]::NewGuid().ToString()
+    $env:OPENAI_API_KEY = "<your API key>"
+    $env:JARVIS_MODEL = "<your available model ID>"
+    $env:ELEVENLABS_API_KEY = "<your ElevenLabs key>"
+    $env:ELEVENLABS_VOICE_ID = "<your chosen female voice ID>"
+    $env:JARVIS_DEVICE_ID = [guid]::NewGuid().ToString()
+    py -m services.backend.api
+
+In the desktop and agent sessions set JARVIS_DEV_TOKEN to the same value.
+For the agent also set JARVIS_DEVICE_ID to the backend value. Keep credentials
+out of source control and shell history where possible.
+
+    py -m apps.desktop
+    py -m agent.windows.runtime.client
+
+The System info button queues a read-only request for the running Windows agent. The development queue is in memory and is lost when the backend restarts.
+
+The desktop supports text, optional ElevenLabs spoken replies, push-to-talk
+and optional local wake-word recognition. Speech recognition requires an
+installed Windows speech recognizer and microphone access. Stop cancels
+local listening and playback and ignores pending replies. Cloud requests
+already sent may finish and incur charges.
+
+The API binds to loopback for development. The daily provider request
+ceiling defaults to 20 and can be set with JARVIS_DAILY_REQUEST_LIMIT.
+The ledger is stored under runtime-data or JARVIS_LEDGER_PATH.
+This development token is shared locally and is unsuitable for deployment.
+Production device enrollment, TLS, user identity, full task orchestration,
+application connectors and packaging remain unfinished.
+
+Run tests with
 
     py -m unittest discover -s tests/unit -v
-    py -m services.backend.api
-    py -m apps.desktop
+    py -m unittest discover -s tests/security -v
 
-The health endpoint is available at http://127.0.0.1:8000/health.
-The desktop requires Tkinter. The backend is a development server and must
-not be exposed to a network. Tests have been run on Python 3.15.2.
-The next increment is validated configuration and authenticated agent enrollment
-and transport. ElevenLabs speech output remains pending and requires a selected
-female voice ID and backend credentials.
+Cloud adapters are tested with mocks. Live provider, microphone and
+desktop playback tests require the corresponding services and hardware.
