@@ -1,7 +1,7 @@
 # JARVIS Development Roadmap
 
-**Status:** Draft for review  
-**Implementation gate:** No implementation work begins until the design documents are reviewed and explicitly approved.
+**Status:** Approved architecture baseline for initial implementation.  
+**Implementation gate:** Preserve phase exit criteria and track unresolved decisions.
 
 ## Delivery principles
 
@@ -21,7 +21,7 @@
 5. Approve data-flow, privacy, and trust-boundary design.
 6. Approve versioned tool and event contracts.
 
-**Exit gate:** User approves the design documents and all unresolved decisions are recorded.
+**Exit gate:** Architecture baseline approved on 17 December 2026. Record remaining decisions and complete versioned contracts during foundation work.
 
 ## Phase 1 — Project and communication foundation (Steps 7–16)
 
