@@ -30,3 +30,24 @@ JARVIS cannot guarantee automation of every application or website. CAPTCHAs, MF
 ## Design gate
 
 The architecture baseline was approved on 17 December 2026. Remaining decisions are tracked in the specification and roadmap.
+
+## Development foundation
+
+The initial implementation provides a loopback-only backend health endpoint,
+a desktop shell displaying the supplied SN monogram, and a versioned agent
+heartbeat contract. The shell uses standard-library Tkinter pending a later UI
+decision. Text requests, authenticated transport, device enrollment, and voice
+sessions are not connected yet. No provider credentials are required.
+
+From the repository root, with Python 3.11 or newer:
+
+    py -m unittest discover -s tests/unit -v
+    py -m services.backend.api
+    py -m apps.desktop
+
+The health endpoint is available at http://127.0.0.1:8000/health.
+The desktop requires Tkinter. The backend is a development server and must
+not be exposed to a network. Tests have been run on Python 3.15.2.
+The next increment is validated configuration and authenticated agent enrollment
+and transport. ElevenLabs speech output remains pending and requires a selected
+female voice ID and backend credentials.

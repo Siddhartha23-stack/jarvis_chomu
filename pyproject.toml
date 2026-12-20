@@ -1,0 +1,9 @@
+[project]
+name = "jarvis-universal-windows-assistant"
+version = "0.1.0"
+description = "Cloud-first Windows assistant foundation"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.unittest]
+start-directory = "tests"
