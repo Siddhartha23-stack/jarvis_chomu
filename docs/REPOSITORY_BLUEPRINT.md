@@ -1,6 +1,6 @@
 # JARVIS Repository Blueprint
 
-**Status:** Proposed structure for review. This is a design map, not a claim that these directories or modules already exist.
+**Status:** Proposed implementation structure under the approved architecture baseline. This is a design map, not a claim that these directories or modules already exist.
 
 ## 1. Proposed tree
 
@@ -119,4 +119,4 @@ Use mocks for cloud billing APIs and external systems where deterministic tests 
 
 ## 7. Build order
 
-Create the minimal project skeleton only after the design is approved. Start with contracts, configuration validation, logging/redaction, backend health endpoint, agent identity/heartbeat, and a harmless read-only capability. Add execution tools incrementally behind policy enforcement and tests.
+Create the minimal project skeleton against the approved architecture baseline. Start with contracts, configuration validation, logging/redaction, backend health endpoint, agent identity/heartbeat, and a harmless read-only capability. Add execution tools incrementally behind policy enforcement and tests.
