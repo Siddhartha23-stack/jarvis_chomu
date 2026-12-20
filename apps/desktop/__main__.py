@@ -68,7 +68,7 @@ def main():
     history.pack(fill="both", expand=True, padx=16, pady=8)
     entry = ttk.Entry(root)
     entry.pack(fill="x", padx=16, pady=4)
-    voice = tk.BooleanVar(value=False)
+    voice = tk.BooleanVar(value=os.environ.get("JARVIS_SPEAK") == "1")
     ttk.Checkbutton(root, text="Speak replies with ElevenLabs", variable=voice).pack()
     conversation = []
     generation = [0]

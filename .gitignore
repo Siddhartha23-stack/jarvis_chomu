@@ -41,3 +41,6 @@ artifacts/
 build-output/
 
 .cache/
+
+.local/
+*.dpapi

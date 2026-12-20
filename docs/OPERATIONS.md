@@ -101,3 +101,25 @@ This starts a temporary backend and agent on loopback port 8000, verifies a
 read-only system-information job and loads the desktop logo in Tkinter.
 It stops its own processes afterward. The test uses temporary credentials and
 does not call cloud providers.
+
+## Provider configuration on Windows
+
+From the repository root run
+
+    .\.venv\Scripts\python.exe scripts/configure-providers.py
+
+Enter your OpenAI and ElevenLabs API keys at the hidden prompts. The setup
+verifies the model and lists available English female ElevenLabs voices.
+Select a voice number. Settings are saved using Windows current-user DPAPI
+under .local and are excluded from Git. Run the backend as the same Windows
+user. Environment variables override the saved provider settings.
+
+This setup checks account access without generating billable speech or text.
+Live generation requires a configured backend and may incur provider charges.
+
+After configuration, start the local desktop, backend and agent together
+
+    .\.venv\Scripts\python.exe scripts/start-local.py
+
+Close the desktop to stop the processes started by this launcher. It uses
+temporary loopback development credentials. Spoken replies are enabled.
