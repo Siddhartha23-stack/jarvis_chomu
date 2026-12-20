@@ -90,3 +90,14 @@ The Plan button asks the cloud model for one typed read-only proposal.
 Review the exact tool and arguments before dispatch. The desktop retains up
 to four conversation turns in memory for chat context. Stop ignores pending
 responses and cancels queued jobs when possible. Running work may finish.
+
+## Local stack smoke test
+
+From the repository root run
+
+    .\.venv\Scripts\python.exe scripts/smoke-local.py
+
+This starts a temporary backend and agent on loopback port 8000, verifies a
+read-only system-information job and loads the desktop logo in Tkinter.
+It stops its own processes afterward. The test uses temporary credentials and
+does not call cloud providers.
