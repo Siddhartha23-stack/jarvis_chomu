@@ -1,7 +1,7 @@
 # JARVIS Product Specification
 
-**Status:** Draft for review  
-**Stage:** Requirements and design; implementation is not approved.
+**Status:** Baseline for initial implementation, with open decisions in section 13.  
+**Stage:** Repository scaffold; implementation foundation pending.
 
 ## 1. Product vision
 
@@ -26,7 +26,7 @@ The local computer remains responsible for running its applications and their wo
 - No bypassing CAPTCHA, MFA, access controls, paywalls, or application security boundaries.
 - No unrestricted model-generated shell commands or arbitrary remote-control endpoint.
 - No autonomous high-impact actions such as payments, purchases, sending consequential communications, deleting important data, or changing security settings without explicit approval.
-- No implementation before the design documents are reviewed and approved.
+- Implement against the approved architecture baseline and track unresolved decisions.
 
 ## 4. User interaction requirements
 
