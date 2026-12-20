@@ -13,7 +13,7 @@ JARVIS is a cloud-powered, voice-first universal assistant for Windows. It combi
 
 ## Current status
 
-**Stage: Requirements and architecture design.** No implementation code is approved or included yet. The initial work is to document and review the product specification, architecture, repository structure, security model, and development roadmap.
+**Stage: Approved architecture baseline; implementation foundation pending.** The repository currently contains design documents and directory placeholders. No working application modules have been verified.
 
 ## Planned design documents
 
@@ -29,4 +29,4 @@ JARVIS cannot guarantee automation of every application or website. CAPTCHAs, MF
 
 ## Design gate
 
-Implementation begins only after the design documents have been reviewed and explicitly approved.
+The architecture baseline was approved on 17 December 2026. Remaining decisions are tracked in the specification and roadmap.
