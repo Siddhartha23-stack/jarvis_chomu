@@ -54,7 +54,7 @@ out of source control and shell history where possible.
     py -m apps.desktop
     py -m agent.windows.runtime.client
 
-The System info button queues a read-only request for the running Windows agent. The development queue is in memory and is lost when the backend restarts.
+The System info button queues a read-only request for the running Windows agent. The development queue persists in SQLite. Interrupted running jobs are marked uncertain on restart.
 
 The desktop supports text, optional ElevenLabs spoken replies, push-to-talk
 and optional local wake-word recognition. Speech recognition requires an
@@ -76,3 +76,15 @@ Run tests with
 
 Cloud adapters are tested with mocks. Live provider, microphone and
 desktop playback tests require the corresponding services and hardware.
+
+## Windows builds and connector setup
+
+See [Windows build and operations](docs/OPERATIONS.md) for the isolated build
+environment, browser setup, device enrollment and signing instructions.
+A Windows build has been generated locally under build-output. Build artifacts
+are excluded from Git.
+
+The browser and native application adapters include optional capabilities.
+Production user authentication, deployment, signed releases and full
+application workflows remain outstanding. The development server must remain
+on loopback.

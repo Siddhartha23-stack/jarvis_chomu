@@ -37,3 +37,7 @@ desktop.ini
 logs/
 runtime-data/
 artifacts/
+
+build-output/
+
+.cache/

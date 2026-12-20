@@ -1,12 +1,15 @@
 """Loopback development API. Protected routes require a development token."""
 import hmac
 import json
+import os
+from services.backend.identity import authenticate
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.error import URLError
 from services.backend.config import Settings
 from services.backend.devices import validate_heartbeat
 from services.backend.usage import reserve
 from services.backend.jobs import Jobs
+from services.backend.dashboard import snapshot
 from services.backend.providers import answer, synthesize
 
 class HealthHandler(BaseHTTPRequestHandler):
@@ -34,10 +37,12 @@ class HealthHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         settings = self.settings or Settings.from_env()
         token = self.headers.get("Authorization", "")
-        if not settings.token or not hmac.compare_digest(token.encode(), ("Bearer " + settings.token).encode()):
+        device_route = self.path in ("/heartbeat", "/jobs/claim", "/jobs/complete")
+        identity_db = os.environ.get("JARVIS_IDENTITY_DB", "")
+        if not (device_route and identity_db) and (not settings.token or not hmac.compare_digest(token.encode(), ("Bearer " + settings.token).encode())):
             self.send_body(401, {"error": "Unauthorized"})
             return
-        if self.path not in ("/chat", "/speech", "/heartbeat", "/jobs/create", "/jobs/claim", "/jobs/complete", "/jobs/cancel", "/jobs/status"):
+        if self.path not in ("/dashboard", "/chat", "/speech", "/heartbeat", "/jobs/create", "/jobs/claim", "/jobs/complete", "/jobs/cancel", "/jobs/status"):
             self.send_body(404, {"error": "Not found"})
             return
         try:
@@ -46,6 +51,14 @@ class HealthHandler(BaseHTTPRequestHandler):
                 raise ValueError("Invalid request size")
             self.connection.settimeout(10)
             payload = json.loads(self.rfile.read(size))
+            if device_route and identity_db:
+                heartbeat = payload.get("heartbeat", payload)
+                if not token.startswith("Bearer ") or not authenticate(identity_db, heartbeat.get("device_id"), token[7:]):
+                    self.send_body(401, {"error": "Unauthorized device"})
+                    return
+            if self.path == "/dashboard":
+                self.send_body(200, snapshot())
+                return
             if self.path.startswith("/jobs/"):
                 if self.path == "/jobs/create":
                     result = self.jobs.create()
@@ -80,6 +93,10 @@ class HealthHandler(BaseHTTPRequestHandler):
             self.send_body(502, {"error": "Provider unavailable"})
 
 def main():
+    from pathlib import Path
+    path = Path(os.environ.get("JARVIS_JOBS_DB", "runtime-data/jobs.sqlite"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    HealthHandler.jobs = Jobs(path)
     with ThreadingHTTPServer(("127.0.0.1", 8000), HealthHandler) as server:
         print("JARVIS development API on http://127.0.0.1:8000")
         try:

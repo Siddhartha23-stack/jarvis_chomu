@@ -168,6 +168,14 @@ def main():
             except Exception:
                 root.after(0, lambda: status.set("Agent request failed"))
         threading.Thread(target=work, daemon=True).start()
+    def dashboard():
+        def work():
+            try:
+                metrics = json.loads(request("/dashboard", {}))
+                root.after(0, lambda: append("Usage: " + json.dumps(metrics)))
+            except Exception:
+                root.after(0, lambda: status.set("Dashboard unavailable"))
+        threading.Thread(target=work, daemon=True).start()
     entry.bind("<Return>", lambda event: send())
     buttons = ttk.Frame(root)
     buttons.pack(pady=8)
@@ -176,6 +184,7 @@ def main():
     ttk.Button(buttons, text="Push to talk", command=lambda: listen("ptt")).pack(side="left", padx=5)
     ttk.Checkbutton(buttons, text="Wake word", variable=wake, command=toggle_wake).pack(side="left")
     ttk.Button(buttons, text="System info", command=system_info).pack(side="left", padx=5)
+    ttk.Button(buttons, text="Usage", command=dashboard).pack(side="left", padx=5)
     root.mainloop()
 
 if __name__ == "__main__":
