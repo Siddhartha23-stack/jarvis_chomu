@@ -1,6 +1,6 @@
 # JARVIS Security Model
 
-**Status:** Draft for review  
+**Status:** Initial implementation security baseline; open security decisions remain in section 13.  
 **Security posture:** Least privilege, explicit authorization, local enforcement, and evidence-based execution.
 
 ## 1. Assets to protect
