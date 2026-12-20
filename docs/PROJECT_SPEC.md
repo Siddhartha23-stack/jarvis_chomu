@@ -40,6 +40,9 @@ The local computer remains responsible for running its applications and their wo
 
 ### 4.2 Voice behavior
 
+- Use a female ElevenLabs voice for speech output. The specific voice ID and model remain to be selected and configured on the backend.
+- Display the supplied SN orbital monogram as the desktop agent identity. Add the user-provided image asset during desktop UI implementation.
+
 Voice sessions use a cloud voice service. The desktop client captures and streams audio only while the relevant interaction mode is active. The design must expose microphone state and provide a reliable way to stop capture and playback. Network loss must not leave the client in a misleading active state.
 
 ### 4.3 Conversation behavior
