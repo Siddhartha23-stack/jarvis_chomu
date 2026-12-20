@@ -62,3 +62,31 @@ signed releases, comprehensive application workflows and hardware-dependent
 voice and UI Automation validation remain open. The approval and memory
 primitives require integration into a reviewed end-to-end workflow before
 production use. Never expose the development HTTP server to the internet.
+
+## Running agent tools and sessions
+
+The desktop Run tool button submits a typed read-only capability to the
+connected agent. Supported names include system.info, window.inspect,
+file.metadata, document.inspect, git.status, browser.research, office.inspect,
+media.inspect and apps.discover.
+
+Set JARVIS_WORKSPACE on the agent to an explicitly scoped directory for file,
+document, Git and media tools. Set JARVIS_ALLOW_WINDOW, JARVIS_ALLOW_BROWSER
+or JARVIS_ALLOW_OFFICE to 1 on the agent to enable the corresponding capability.
+Browser tools require the Playwright environment and Chromium cache configured
+above. Office inspection requires an already-running Office application.
+
+For single-tenant user sessions, set JARVIS_USER_DB on the backend and issue a
+short-lived token using the local operator CLI:
+
+    py -m services.backend.session_admin issue <user-db> --actor owner
+
+Set JARVIS_USER_TOKEN in the desktop environment. Configure JARVIS_IDENTITY_DB
+and an enrolled JARVIS_DEVICE_TOKEN for separate agent credentials. Session
+revocation uses the same CLI with the revoke operation. These controls are
+single-tenant and require a hardened deployment before remote exposure.
+
+The Plan button asks the cloud model for one typed read-only proposal.
+Review the exact tool and arguments before dispatch. The desktop retains up
+to four conversation turns in memory for chat context. Stop ignores pending
+responses and cancels queued jobs when possible. Running work may finish.

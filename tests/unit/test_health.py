@@ -30,3 +30,4 @@ class HealthTests(unittest.TestCase):
         with self.assertRaises(HTTPError) as error:
             urlopen(self.url + "/unknown", timeout=3)
         self.assertEqual(error.exception.code, 404)
+        error.exception.close()
